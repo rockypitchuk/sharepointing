@@ -1,0 +1,81 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy SharePoint list attachments to a document library using Microsoft Flow | SharePointing</title><meta name="description" content="Copy SharePoint list attachment (s) to a document library using Microsoft Flow Updated – 20 August 2019: Since we now have a much easier way to achieve the same results, I have upd…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2019/08/20/copy-sharepoint-list-attachments-to-document-library/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">MS Flow</span><span>20 August 2019</span><span>· 2 min read</span></div>
+<h1>Copy SharePoint list attachments to a document library using Microsoft Flow</h1><div class="body"><h2><strong>Copy SharePoint list attachment (s) to a document library using Microsoft Flow</strong></h2>
+<p><strong><span style="color: #ff0000;">Updated &#8211; 20 August 2019:</span></strong></p>
+<p>Since we now have a much easier way to achieve the same results, I have updated this flow (two less actions).  Mainly two changes, 1) We do not need to create a <em>text file to create a folder</em>. If we provide the path SharePoint will ensure that folder is created if not already there. 2) &#8216;Get attachment content&#8217; action is now replaced with &#8216;<em>Get file content</em>&#8216; which is bit simpler.</p>
+<p>Here are the updated screenshots:</p>
+<p>Note the Id obtained from &#8216;Get attachments&#8217; action.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems2-1024x565.jpg" alt="" width="750" height="414" class="aligncenter size-large wp-image-443" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems2-1024x565.jpg 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems2-300x166.jpg 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems2-768x424.jpg 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems2.jpg 1401w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p>Compose action with Title/Id from the item created action.  You can name anything you want but I combined title with Id this to ensure that the folder created is unique.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems3-1024x481.jpg" alt="" width="750" height="352" class="aligncenter size-large wp-image-444" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems3-1024x481.jpg 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems3-300x141.jpg 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems3-768x361.jpg 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems3.jpg 1364w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p>Note the folder name, I have the list item with User 3 (Title) and File Size confirms that files are copied correctly.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems4-1024x342.jpg" alt="" width="750" height="250" class="aligncenter size-large wp-image-445" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems4-1024x342.jpg 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems4-300x100.jpg 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems4-768x256.jpg 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/CopyListItems4.jpg 1513w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<hr />
+<p><strong>Older Version</strong></p>
+<p>This one is simple, yet very powerful and was only possible with the power of Microsoft Flow.  I did something similar in SharePoint 2010 and it took me at least two days to learn and implement, but with the Flow, I have a working solution ready within 30 mins.</p>
+<p>The requirement was, <strong>user will submit a form with some attachments</strong> and these attachments/ documents will need to be <strong>reviewed and processed</strong>.  Reviewing individual files in the custom list could be very tedious (clicking one by one files) and we also don&#8217;t get the same experience as the modern library with preview etc.  It also allows the admin staff to share file easily during the review stage if needed.  <a href="https://flow.microsoft.com/en-us/blog/multiple-attachments-single-email/" target="_blank" rel="noopener noreferrer">We can also send multiple attachments via email using an Array action.</a></p>
+<p>The Flow will trigger when an item is created in a particular list.  The first action would be get the attachments from a particular item submitted.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1-1.png" alt="" width="594" height="292" class="aligncenter size-full wp-image-350" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1-1.png 594w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1-1-300x147.png 300w" sizes="auto, (max-width: 594px) 100vw, 594px" /></p>
+<p>Next, we will loop through all the content of the attachments of the particular item.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2-1.png" alt="" width="593" height="417" class="aligncenter size-full wp-image-351" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2-1.png 593w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2-1-300x211.png 300w" sizes="auto, (max-width: 593px) 100vw, 593px" /></p>
+<p>I wanted to create a folder per item with the name of the User Name and ID (in case, there are users with the same name).  So we have compose action which gives us a path and in order to create a folder (as there is no create folder action available) we have to create an empty text file.  This can be deleted, if required, but I keep this.<img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3-1.png" alt="" width="579" height="429" class="aligncenter size-full wp-image-352" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3-1.png 579w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3-1-300x222.png 300w" sizes="auto, (max-width: 579px) 100vw, 579px" /></p>
+<p>Last step is to create the files in the particular folder created above.  In my case, I have also decided to copy the files into a different site collection. Yes, a different collection, imagine doing this with the SharePoint Designer!</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4-1.png" alt="" width="579" height="360" class="aligncenter size-full wp-image-353" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4-1.png 579w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4-1-300x187.png 300w" sizes="auto, (max-width: 579px) 100vw, 579px" /></p>
+<p>Let&#8217;s run this by adding an item in the list.  I have four attachments submitted with this item.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/List-item.png" alt="" width="439" height="488" class="aligncenter wp-image-349" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/List-item.png 556w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/List-item-270x300.png 270w" sizes="auto, (max-width: 439px) 100vw, 439px" /></p>
+<p>All the attachment submitted were copied in a new folder called User Name &#8211; ID (SharePointer-30), I am using a default ID provided by the custom list as it is auto numbered and unique.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-Step-1.png" alt="" width="574" height="446" class="aligncenter size-full wp-image-354" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-Step-1.png 574w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-Step-1-300x233.png 300w" sizes="auto, (max-width: 574px) 100vw, 574px" /></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/final-flow.png" alt="" width="637" height="556" class="aligncenter size-full wp-image-347" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/final-flow.png 637w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/final-flow-300x262.png 300w" sizes="auto, (max-width: 637px) 100vw, 637px" /></p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

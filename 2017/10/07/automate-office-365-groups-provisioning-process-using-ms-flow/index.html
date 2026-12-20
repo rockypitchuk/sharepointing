@@ -1,0 +1,129 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automate Office 365 Groups Provisioning Process Using MS Flow | SharePointing</title><meta name="description" content="Office 365 Groups is a very powerful membership service (as Microsoft is now calling it) to promote collaboration within organisations. Since many organisations are adopting Office…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2017/10/07/automate-office-365-groups-provisioning-process-using-ms-flow/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">Office 365 Groups</span><span>07 October 2017</span><span>· 4 min read</span></div>
+<h1>Automate Office 365 Groups Provisioning Process Using MS Flow</h1><div class="body"><p>Office 365 Groups is a very powerful membership service (as Microsoft is now calling it) to promote collaboration within organisations.  Since many organisations are adopting Office 365 Groups fast and one of the main concerns is around how to control the creation without creating bottlenecks or bureaucratic process.  With <a href="https://support.office.com/en-gb/article/Learn-about-Office-365-Groups-b565caa1-5c40-40ef-9915-60fdb2d97fa2" target="_blank" rel="noopener">Office 365 Group</a>, we get a SharePoint site and other apps also like Planner, Yammer and Power BI.</p>
+<p>One possible way is to use Office 365 Graph API and MS Flow to automate the process yet have a chance to review and approve the creation of groups.  There is another way which is using Azure Functions recently posted by Martina Grom <a href="http://blog.atwork.at/post/2017/09/28/Provisioning-an-Office-365-group-with-an-approval-flow-and-Azure-functions-part-1" target="_blank" rel="noopener">here</a>.</p>
+<p>Here are the steps:</p>
+<ol>
+<li>Create a SharePoint custom list with number of fields required or appropriate for your requirements</li>
+<li>Create an approval process so the following steps only execute if it is approved by the admin.</li>
+<li>Register a Graph API application in the Azure Active Directory</li>
+<li>Trigger the Ms Flow when a new item is created by the user</li>
+<li>Make a POST request to Graph API endpoint to get an access token</li>
+<li>Make a POST request to create a group</li>
+<li>Make a GET request to retrieve the user object, who made the requested (through user created the item)</li>
+<li>Make a POST request to assign the user (received from step 6) as the owner of the group</li>
+<li>Send a confirmation email</li>
+</ol>
+<p>To keep the focus on the key area of the process, Step 1, 2, 4 and 9 have not been covered in this blog, but there is enough information available on the internet to help if required.</p>
+<p><strong>STEP 3 &#8211; Register an Azure Active Directory App</strong></p>
+<p>We will need to register an application (web app API) in the Azure Action Directory and grant appropriate permission.  You will need the following information when the application is created:</p>
+<p>client_id: which is the Application ID<br />
+client_secret: you will need to create a secret key by clicking &#8216;Key&#8217;<br />
+resource: <a href="https://graph.microsoft.com">https://graph.microsoft.com</a></p>
+<p>After the application is registered you will need to click &#8216;Grant Permissions&#8217; button this will grant permissions to all the accounts in your directory.</p>
+<p><img loading="lazy" decoding="async" class="size-full wp-image-203 aligncenter" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/step1-App-Registration.png" alt="" width="895" height="449" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step1-App-Registration.png 895w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step1-App-Registration-300x151.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step1-App-Registration-768x385.png 768w" sizes="auto, (max-width: 895px) 100vw, 895px" /></p>
+<p><img loading="lazy" decoding="async" class="size-full wp-image-204 aligncenter" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/step2-App-Registration-Permisssions.png" alt="" width="891" height="286" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step2-App-Registration-Permisssions.png 891w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step2-App-Registration-Permisssions-300x96.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/step2-App-Registration-Permisssions-768x247.png 768w" sizes="auto, (max-width: 891px) 100vw, 891px" /></p>
+<p><strong>STEP 5 &#8211; Make a POST request to Graph API endpoint to get an access token</strong></p>
+<p>We will need the following:</p>
+<ul>
+<li>URI that would be: https://login.microsoftonline.com/{tenant ID }/oauth2/token</li>
+<li>Body, we will pass the following information required &#8211; replace the information in the { } with your application:<br />
+grant_type=client_credentials&amp;client_id={YOUR APPLICATION ID}&amp;client_secret={YOUR CLIENT SECRET}&amp;resource=https://graph.microsoft.com</li>
+<li>Content-Type in the Headers should be &#8220;application/x-www-form-urlencoded&#8221;</li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-200" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token.png" alt="" width="627" height="369" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token.png 627w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token-300x177.png 300w" sizes="auto, (max-width: 627px) 100vw, 627px" /></p>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-199 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token-_-Parse-JSON.png" alt="" width="627" height="360" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token-_-Parse-JSON.png 627w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Access_Token-_-Parse-JSON-300x172.png 300w" sizes="auto, (max-width: 627px) 100vw, 627px" /></p>
+<p>More information about the Graph API Authentication <a href="https://developer.microsoft.com/en-us/graph/docs/concepts/auth_overview" target="_blank" rel="noopener">here</a></p>
+<p><strong>STEP 6 &#8211; Make a POST request to create an Office 365 group</strong></p>
+<ul>
+<li>To make a POST request to Graph API end-point Uri : <a href="https://graph.microsoft.com/v1.0/groups">https://graph.microsoft.com/v1.0/groups</a></li>
+<li>We will receive an access_code from the previous step which will need to provide in the header: Authorization: Bearer <em>access_code</em></li>
+<li>JSON object with the following details which will be passed in the Body section. Two things particular to note i) <em>mailNickname</em> would be the url of the SharePoint site created e.g. <a href="https://yourtenant.sharepoint.com/sites/mailNickname">https://yourtenant.sharepoint.com/sites/mailNickname</a> and ii) <em>visibility</em>, in this case, all the groups created as ‘Private’, you can change it to ‘Public’ if you wish.<br />
+{<br />
+&#8220;description&#8221;: &#8220;Description for the Group&#8221;,<br />
+&#8220;displayName&#8221;: &#8220;Name of the Group&#8221;,<br />
+&#8220;groupTypes&#8221;: [ <span style="color: #555555; font-size: 17px;">&#8220;Unified&#8221;</span><span style="color: #555555; font-size: 17px;">  ],<br />
+</span>&#8220;mailEnabled&#8221;: true,<br />
+&#8220;mailNickname&#8221;: &#8220;short-url&#8221;,<br />
+&#8220;securityEnabled&#8221;: false<br />
+&#8220;visibility&#8221;: &#8220;Private&#8221;<br />
+}</li>
+</ul>
+<p><a href="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Create-Group.png"><img loading="lazy" decoding="async" class="aligncenter wp-image-201 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Create-Group.png" alt="" width="622" height="541" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Create-Group.png 622w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-Create-Group-300x261.png 300w" sizes="auto, (max-width: 622px) 100vw, 622px" /></a></p>
+<p><strong>STEP 7 &#8211; Make a GET request to retrieve the user id</strong></p>
+<p>To get the user object which will help us assign the owner of the group. I am getting this through user email address.  We will again need two things:</p>
+<ul>
+<li>This time it will be GET request URI for the Graph API <a href="https://graph.microsoft.com/v1.0/users/%7bCreated">https://graph.microsoft.com/v1.0/users/{Created</a> Email}. We can get the created email from the SharePoint item created</li>
+<li>Authorization: Bearer access_code</li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-198 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/GET-User-Object.png" alt="" width="619" height="331" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/GET-User-Object.png 619w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/GET-User-Object-300x160.png 300w" sizes="auto, (max-width: 619px) 100vw, 619px" /></p>
+<p>More information about Graph API user <a href="https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/resources/user" target="_blank" rel="noopener">here</a></p>
+<p><strong>STEP 8 &#8211; Make a POST request to Add an Owner of the Group</strong></p>
+<p>In this step, we will five things:</p>
+<ul>
+<li>URI <a href="https://graph.microsoft.com/v1.0/groups/%7bGROUP">https://graph.microsoft.com/v1.0/groups/{GROUP</a> ID}/owners/$ref &#8211; Note that Group ID</li>
+<li>group id – we will get this STEP 6</li>
+<li>user id received from STEP 7</li>
+<li>Authorization: Bearer access_code</li>
+<li>Body: {&#8220;@@odata.id&#8221;: &#8220;https://graph.microsoft.com/v1.0/users/{id}&#8221;} – Note I have added two @@ as Flow language, will treat this as action to escape @ we will need to add another@.  The id provided in the body is the user id.</li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-202 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-to-add-a-owner.png" alt="" width="630" height="387" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-to-add-a-owner.png 630w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/POST-to-add-a-owner-300x184.png 300w" sizes="auto, (max-width: 630px) 100vw, 630px" /></p>
+<p>More information about Graph API add owner <a href="https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/group_post_owners" target="_blank" rel="noopener">here</a></p>
+<p>Here is the screenshot for all the steps.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-medium wp-image-208" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/sharepoint-list-300x264.png" alt="" width="300" height="264" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/sharepoint-list-300x264.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/sharepoint-list.png 426w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-209 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/Full-step.png" alt="" width="711" height="563" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Full-step.png 711w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Full-step-300x238.png 300w" sizes="auto, (max-width: 711px) 100vw, 711px" /></p>
+<p><img loading="lazy" decoding="async" class="aligncenter wp-image-207 size-full" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/10/Group-created.png" alt="" width="1136" height="342" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Group-created.png 1136w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Group-created-300x90.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Group-created-768x231.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2017/10/Group-created-1024x308.png 1024w" sizes="auto, (max-width: 1136px) 100vw, 1136px" /></p>
+<p>If this is helpful, please comment, share, tweet or like.</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get SharePoint Site Hubified through Hub Sites | SharePointing</title><meta name="description" content="The long awaited SharePoint Hub Site recently rolled-out to targeted release and in this blog I am exploring how this fits in the Office 365 / SharePoint family. Microsoft has been…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2018/03/23/get-sharepoint-hubified-through-hub-sites/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">SharePoint Online</span><span>23 March 2018</span><span>· 5 min read</span></div>
+<h1>Get SharePoint Site Hubified through Hub Sites</h1><div class="body"><p>The long awaited SharePoint Hub Site <a href="https://techcommunity.microsoft.com/t5/SharePoint-Blog/Organize-your-intranet-with-SharePoint-hub-sites/ba-p/174081">recently rolled-out to targeted release</a> and in this blog I am exploring how this fits in the Office 365 / SharePoint family. Microsoft has been promoting the flat structure philosophy after Office 365 Groups were launched and Hub site fills the missing piece in jigsaw.  It aims to replace the tradition / classic intranet for organisations.</p>
+<p><strong>Register/Enable Hub Site</strong></p>
+<p>You can currently only do this through a PowerShell cmdlet.  I used <a href="https://docs.microsoft.com/en-us/powershell/module/sharepoint-pnp/register-pnphubsite?view=sharepoint-ps">PnP PowerShell module</a>, but you can use <a href="https://docs.microsoft.com/en-us/powershell/module/sharepoint-online/register-spohubsite?view=sharepoint-ps">SharePoint Online PowerShell</a> cmdlets, if preferred. Hub Site does not do anything to your existing content so you don’t need to worry about existing content which converting/registering the site.</p>
+<pre>Register-PnPHubSite -Site https://sharepointinguk.sharepoint.com/sites/intranet</pre>
+<p>If you don&#8217;t receive any errors, it means it has been successfully registered and you will see &#8216;Hub site settings&#8217; link. Although, a group/team site can also be registered as a Hub site, I prefer a communication site because of the full-width page layout. <strong>You can create up to 50 Hub sites</strong> so don’t go wild!.  If you have particular</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-Site-Setting-1024x214.png" alt="" width="750" height="157" class="aligncenter size-large wp-image-368" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-Site-Setting-1024x214.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-Site-Setting-300x63.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-Site-Setting-768x161.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-Site-Setting.png 1363w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p><strong>How to Associate Sites</strong></p>
+<p>After the site has been registered, we will see the &#8216;Hub site association&#8217; drop down list under Site Information.  We cannot associate one site with multiple Hub sites.  The Site Owner can disassociate the site from the Hub site.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/combine.jpg" alt="" width="700" height="500" class="aligncenter size-full wp-image-389" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/combine.jpg 700w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/combine-300x214.jpg 300w" sizes="auto, (max-width: 700px) 100vw, 700px" /></p>
+<p>The same can be achieved using PowerShell.</p>
+<pre>Connect-PnPHubSite -Site https://sharepointinguk.sharepoint.com/sites/payroll 
+-HubSite https://sharepointinguk.sharepoint.com/sites/intranet</pre>
+<p>We can use <a href="https://docs.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-json-schema">SharePoint Site Design and Script</a> to automate the Hub site joining process.  You will need the Hub Site ID to pass to schema which is available through &#8216;Get-PnPHubSite&#8217; PowerShell cmdlet.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Get-PnPHubSite.png" alt="" width="885" height="84" class="aligncenter size-full wp-image-370" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Get-PnPHubSite.png 885w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Get-PnPHubSite-300x28.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Get-PnPHubSite-768x73.png 768w" sizes="auto, (max-width: 885px) 100vw, 885px" /></p>
+<p><strong>Consistent Centrally Managed Navigation</strong></p>
+<p>With the flat structure of Group team sites, the Hub site navigation plays an important role.  We get a top navigation bar where links for the associate Hub sites can be added. The &#8216;Edit&#8217; link will only appear in the Hub site, since links cannot be changed from the associated sites.  We can also add custom links. For example, Finance hub might want to add links to a Finance related system they would normally use.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Top-Navigation.png" alt="" width="625" height="225" class="aligncenter size-full wp-image-372" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Top-Navigation.png 625w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Top-Navigation-300x108.png 300w" sizes="auto, (max-width: 625px) 100vw, 625px" /></p>
+<p><strong>Themes and Branding</strong></p>
+<p>Hub site selected themes automatically get applied to all the associated sites, which is great for maintaining the consistent branding for the organisation. But it cannot be changed at the Group team site level.  If you would like apply custom branding to hub site, the easy way would be to use <a href="/2018/01/08/how-to-create-a-site-design-with-a-site-script/">Site Design and Script.</a></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Theme-Group-Site.png" alt="" width="338" height="364" class="aligncenter size-full wp-image-380" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Theme-Group-Site.png 338w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Theme-Group-Site-279x300.png 279w" sizes="auto, (max-width: 338px) 100vw, 338px" /></p>
+<p><strong>News Web Part</strong></p>
+<p>The news items published by different associated department sites gets rolled out to Hub site <del>(although don’t still see the Hub site News layout yet in my tenant, but default layouts still works fine).</del> The new items will not appear immediately, as the Graph/Search will take few minutes to kick-in so get a coffee! The same will apply to changes made in the new items. If you have more news items, you will get a ‘See all’ link which redirects the user to a page with all the news displayed (see the Manage Post comment below).</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/news-navigation.png" alt="" width="859" height="620" class="aligncenter size-full wp-image-374" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/news-navigation.png 859w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/news-navigation-300x217.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/news-navigation-768x554.png 768w" sizes="auto, (max-width: 859px) 100vw, 859px" /></p>
+<p><strong>New Hub News Layout</strong></p>
+<p>There are now few layouts available depending on your preference you can edit the web part.  The hub new layout looks great.  More information about the News Layouts <a href="https://support.office.com/en-us/article/Use-the-News-web-part-on-a-SharePoint-page-C2DCEE50-F5D7-434B-8CB9-A7FEEFD9F165" target="_blank" rel="noopener">here</a></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-New-Layout-1024x307.png" alt="" width="750" height="225" class="aligncenter size-large wp-image-393" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-New-Layout-1024x307.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-New-Layout-300x90.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-New-Layout-768x230.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Hub-New-Layout.png 1152w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p><strong> Highlighted Content Web Part </strong></p>
+<p>This web part would be useful to present the latest or trending documents from the associated departments.  We can also use Managed properties to filter documents with specific metadata.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/03/Trending-Documnets-1024x315.png" alt="" width="750" height="231" class="aligncenter size-large wp-image-375" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Trending-Documnets-1024x315.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Trending-Documnets-300x92.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Trending-Documnets-768x236.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/03/Trending-Documnets.png 1112w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p><em>Some general observations / comments:</em></p>
+<ul>
+<li>How do we address the approval process of organisation’s intranet news? Certainly, some organisations would love to have an oversight of how these news are published on the intranet.  I can see a workaround through document library content approval and MS Flow.</li>
+<li>Roll out of news and documents is relying on the Graph/Search and you might not see the news immediately after being published, it takes few minutes (which may be an issue for some as news is not considered news after 5 mins). The same applies to the changes made by the users.</li>
+<li>Although the site is responsive, in the mobile view, we don’t get the Hub site navigation. I understand from <span class="username u-dir" dir="ltr"><a class="ProfileHeaderCard-screennameLink u-linkComplex js-nav" href="https://twitter.com/andyhaon">@andyhaon</a> that IOS is already there and Andriod will be coming soon.</span></li>
+<li>There is a limit of 50 hub sites per tenant which I can see getting used up quite quickly especially in the large / multinational organisation.  I have posted the idea to increase/remove restriction on the <a href="https://sharepoint.uservoice.com/forums/329214-sites-and-collaboration/suggestions/33754165-remove-restriction-for-50-hub-sites-or-increase-i" target="_blank" rel="noopener">user voice</a>, please consider voting and add comments to provide specific scenario so Microsoft can see reasons why.</li>
+<li>The top navigation links do not get generated automatically so admin will have to remember all the associated&#8217; departments.</li>
+<li>The top navigation links doesn&#8217;t allow you to open a link in a new Tab.</li>
+<li>The &#8216;Manage Posts&#8217; button on the aggregated news page will redirect the users to Hub site ‘Pages’ library which is not what users will expect.</li>
+<li>Currently there is no way to order or filter the news.  Sometime news is not considered worth a news, for example, staff announcement vs strategy direction news from the Head of Dept.</li>
+<li>There is no RSS Web Part (Group site do) in Communication site. I have seen some intranets, where RSS web part is a key. Therefore, something to consider between full-width page vs RSS Web Part or until this gets available in the Communication.</li>
+<li>If I want to make some basic CSS related change/customisation (changing width, etc.) you don’t have any options but to consider SPFx. I think Content Editor Web Part will be missed here.</li>
+</ul>
+<p>The Hub Site is a great additional to the Office 365/ SharePoint and forcing us to re imagine how modern intranet should function. It will definitely empower the end-users to do more with little efforts and without any code.</p>
+<p>Get ready for Hubification!</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

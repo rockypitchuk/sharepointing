@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.sharepointing.co.uk/sitemap.xml

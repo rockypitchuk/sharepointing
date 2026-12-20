@@ -1,0 +1,85 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SharePoint Calculated Column – Creating a custom URL link | SharePointing</title><meta name="description" content="Microsoft has stopped supporting the HTML tags in the calculated column in June 2017. I have seen many requests in the various forums trying to create a calculated column with a cu…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2017/08/03/sharepoint-calculated-column-creating-a-custom-url-link/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">Custom List</span><span>03 August 2017</span><span>· 1 min read</span></div>
+<h1>SharePoint Calculated Column – Creating a custom URL link</h1><div class="body"><p>Microsoft <a href="https://support.microsoft.com/en-us/help/4032106/handling-html-markup-in-sharepoint-calculated-fields">has stopped supporting the HTML tags in the calculated column in June 2017</a>.  I have seen many requests in the various forums trying to create a calculated column with a custom hyperlink so I thought this quick and OOTB fix might be helpful for those still looking for an easy workaround without writing JavaScript code.</p>
+<ol>
+<li> <strong>Create a hyperlink column and make hidden</strong><br />
+Create a column of Hyperlink or Picture type. My field is called ‘Call for Action’.  Make sure you list/library has content type enabled.  Through content type make the column created hidden.  This hidden field will be shown in the view but not visible in the New/Edit Form.<img loading="lazy" decoding="async" class="aligncenter size-full wp-image-174" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step-1.png" alt="" width="766" height="297" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step-1.png 766w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step-1-300x116.png 300w" sizes="auto, (max-width: 766px) 100vw, 766px" /></li>
+<li><strong>Create a workflow and build a custom link<br />
+</strong>Create a workflow using SharePoint Designer 2013 and ensure that the start option for add and update both are ticked.</li>
+</ol>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-178" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step2.png" alt="" width="415" height="153" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step2.png 415w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step2-300x111.png 300w" sizes="auto, (max-width: 415px) 100vw, 415px" /></p>
+<ul>
+<li><strong style="color: #3c4858; font-size: 16px;">Create a local variable<br />
+</strong>Create a string type local variable.  This will be used to build the URL before updating the list item. In my case, variable is called URL</li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-179" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step3.png" alt="" width="334" height="235" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step3.png 334w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step3-300x211.png 300w" sizes="auto, (max-width: 334px) 100vw, 334px" /></p>
+<ul>
+<li><strong>Build the custom link<br />
+</strong>Enter an action to Set the value for this local variable. My string is something like this, but I can be anything.  <em><strong>This is very important</strong></em> &#8211; You will note there is a “ ,<span style="color: #555555; font-size: 17px;"> “ </span><strong style="color: #555555; font-size: 17px;">comma</strong><span style="color: #555555; font-size: 17px;"> and a single </span><strong style="color: #555555; font-size: 17px;">space</strong><span style="color: #555555; font-size: 17px;"> followed by the text to display. In my case, the Title field.  We can also add multiple fields or any text.</span></li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-180" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step4.png" alt="" width="491" height="164" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step4.png 491w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step4-300x100.png 300w" sizes="auto, (max-width: 491px) 100vw, 491px" /></p>
+<p>&nbsp;</p>
+<ul>
+<li>With the action ‘Update Item in this list’, you can now set the workflow variable called URL created above with ‘Call for Action’ hidden field.</li>
+</ul>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-181" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step5.png" alt="" width="380" height="342" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step5.png 380w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Step5-300x270.png 300w" sizes="auto, (max-width: 380px) 100vw, 380px" /></p>
+<p>Here is the complete workflow. Nothing complex, very simple</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-176" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/fullWF.png" alt="" width="608" height="202" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/fullWF.png 608w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/fullWF-300x100.png 300w" sizes="auto, (max-width: 608px) 100vw, 608px" /></p>
+<p>When you add an item on the list.  Note, the hidden field &#8216;Call for Action&#8217; is not showing here.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-175" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/Add-Edit-Item.png" alt="" width="604" height="130" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Add-Edit-Item.png 604w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/Add-Edit-Item-300x65.png 300w" sizes="auto, (max-width: 604px) 100vw, 604px" /></p>
+<p>List View with out custom link.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-177" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/08/ListView.png" alt="" width="449" height="153" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/08/ListView.png 449w, https://www.sharepointing.co.uk/wp-content/uploads/2017/08/ListView-300x102.png 300w" sizes="auto, (max-width: 449px) 100vw, 449px" /></p>
+<p>&nbsp;</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

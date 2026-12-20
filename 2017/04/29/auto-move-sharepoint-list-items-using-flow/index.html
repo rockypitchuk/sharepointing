@@ -1,0 +1,82 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schedule recurrence to move SharePoint list items to another list using Microsoft Flow | SharePointing</title><meta name="description" content="There could be many business scenarios where you will be required to move/copy items from one list to another, below I have highlighted some of the scenarios: List threshold (5000 …">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2017/04/29/auto-move-sharepoint-list-items-using-flow/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">MS Flow</span><span>29 April 2017</span><span>· 2 min read</span></div>
+<h1>Schedule recurrence to move SharePoint list items to another list using Microsoft Flow</h1><div class="body"><p>There could be many business scenarios where you will be required to move/copy items from one list to another, below I have highlighted some of the scenarios:</p>
+<ul>
+<li>List threshold (5000 items) reached</li>
+<li>Archived list items based on the dates &#8211; For example move all data six months older.</li>
+<li>The user should not be able to see the item after they have completed/submitted a request/item.  For example, expense form once approved user have no access.</li>
+</ul>
+<p>In this blog, I will focus on how to <strong>automatically</strong> (through a recurrence task) copying the data (and deleting the items so effectively moving) from one list to another for archiving purposes based on a condition.</p>
+<p>I am assuming you know how to create lists in SharePoint.  We will need two lists with exactly the same fields i) Target and obviously, the Destination list.</p>
+<p>There are two ways to create a Flow:</p>
+<p>SharePoint Modern List <a href="https://flow.microsoft.com/en-us/">Flow</a></p>
+<p><img loading="lazy" decoding="async" class="size-medium wp-image-67" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-300x105.png" alt="SharePoint Online - Flow" width="300" height="105" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-300x105.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0.png 571w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Microsoft Flow App/Portal &#8211; Create a blank flow</p>
+<p><img loading="lazy" decoding="async" class="size-medium wp-image-68" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-0-300x36.png" alt="Microsoft Flow - Automate Business Proceses" width="300" height="36" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-0-300x36.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-0-768x91.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-0-1024x122.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-0-0.png 1093w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>The first step, Add a &#8216;<a href="https://flow.microsoft.com/en-us/documentation/run-tasks-on-a-schedule/">Recurrence</a>&#8216; action.  Recurrence allows us to schedule task based on the frequency and interval, for example, repeat every 10 minutes.</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-71" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step1-300x203.png" alt="Recurrence Flow Action" width="300" height="203" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step1-300x203.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step1.png 475w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Get the items you would like to move/copy and define conditions.  The Get Items action accepts OData conditions.  You want to learn more about <a href="https://msdn.microsoft.com/en-us/library/hh169248(v=nav.90).aspx">OData filters here</a>. I have defined a condition based on the expiry date greater than or equal to and column (called Moved) &#8216;No&#8217;.</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-69" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-2-300x213.png" alt="" width="300" height="213" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-2-300x213.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-2.png 466w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Create an action for &#8216;Add an Apply to each&#8217;.  I have created a selected item in the destination list and delete or update (if you want to) items on the target list.</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-70" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-3-300x240.png" alt="" width="300" height="240" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-3-300x240.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Step-3.png 478w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Create Items and map the fields/column from Target to Destination list</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-65" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Create-Item-Step-4-300x260.png" alt="" width="300" height="260" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Create-Item-Step-4-300x260.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Create-Item-Step-4.png 474w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Update Items on the target list if you don&#8217;t want to delete the item (Optional)</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-72" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Update-Item-Stepm-4-Optional-300x246.png" alt="" width="300" height="246" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Update-Item-Stepm-4-Optional-300x246.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Update-Item-Stepm-4-Optional.png 438w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>Delete the items from the Target list based on the item.</p>
+<p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-66" src="http://www.sharepointing.co.uk/wp-content/uploads/2017/04/Delete-Item-Step-5-300x140.png" alt="" width="300" height="140" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Delete-Item-Step-5-300x140.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2017/04/Delete-Item-Step-5.png 449w" sizes="auto, (max-width: 300px) 100vw, 300px" /></p>
+<p>If you have other business scenarios you think this could be useful, please drop a comment.</p>
+<p>Enjoying SharePointing&#8230;!</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

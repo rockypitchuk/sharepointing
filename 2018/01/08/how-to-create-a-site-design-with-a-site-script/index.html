@@ -1,0 +1,172 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to create a Site Design with a Site Script | SharePointing</title><meta name="description" content="How to create a Site Design (and apply theme) using a Site Script Site design is currently being rolling out to targeted release which allows provision of modern team and communica…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2018/01/08/how-to-create-a-site-design-with-a-site-script/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">Office 365 Groups</span><span>08 January 2018</span><span>· 4 min read</span></div>
+<h1>How to create a Site Design with a Site Script</h1><div class="body"><h2><strong>How to create a Site Design (and apply theme) using a Site Script</strong></h2>
+<p><a href="https://docs.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-overview">Site design</a> is currently being rolling out to targeted release which allows provision of modern team and communication sites based on certain branding/artifacts <span>.  For example, modern team sites must be created with a particular theme and a certain number of lists and libraries.  </span>Although, currently there are limited options for what you can do with this, but I believe it is certainly a great addition to SharePoint modern family.</p>
+<p>What I will demonstrate in this blog is, how to create a site design with site theme using a site script and make it available to the users as a template which can be used for self servicing.  Imagine, you have a corporate branding and the sites created must follow the branding and you would like that every site must contain a &#8216;Team meetings&#8217; document library.</p>
+<p>Firstly, let&#8217;s create a theme using <a href="https://developer.microsoft.com/en-us/fabric#/styles/themegenerator">Theme Generator</a>.  This is an excellent tool to create a branding for your organisation.  The generator will provide an output in JSON, PowerShell and SASS.</p>
+<p>Using PowerShell, let&#8217;s first ensure that all the existing themes are not available to the users.  We can hide the existing themes using the following cmdlet. Note: you will need the <a href="https://docs.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-powershell">latest version</a> of SharePoint Online PowerShell.</p>
+<pre class="EnlighterJSRAW" data-enlighter-linenumbers="false" data-enlighter-theme="atomic">Set-HideDefaultThemes -HideDefaultThemes $true
+
+</pre>
+<p>In order to create a theme, we will need the following PowerShell:</p>
+<pre class="EnlighterJSRAW" data-enlighter-linenumbers="false" data-enlighter-theme="atomic">$themepallette = @{
+"themePrimary" = "#424e78";
+"themeLighterAlt" = "#f5f6f9";
+"themeLighter" = "#eaecf3";
+"themeLight" = "#d5d9e8";
+"themeTertiary" = "#a7b0cf";
+"themeSecondary" = "#4d5b8d";
+"themeDarkAlt" = "#3b466c";
+"themeDark" = "#2e3654";
+"themeDarker" = "#242b42";
+"neutralLighterAlt" = "#e7e7e7";
+"neutralLighter" = "#e3e3e3";
+"neutralLight" = "#dadada";
+"neutralQuaternaryAlt" = "#cbcbcb";
+"neutralQuaternary" = "#c2c2c2";
+"neutralTertiaryAlt" = "#bababa";
+"neutralTertiary" = "#595959";
+"neutralSecondary" = "#2f2f2f";
+"neutralPrimaryAlt" = "#252525";
+"neutralPrimary" = "#000000";
+"neutralDark" = "#151515";
+"black" = "#0b0b0b";
+"white" = "#eeeeee";
+"primaryBackground" = "#eeeeee";
+"primaryText" = "#000000";
+"bodyBackground" = "#eeeeee";
+"bodyText" = "#000000";
+"disabledBackground" = "#e3e3e3";
+"disabledText" = "#bababa";
+ }
+Add-SPOTheme -Name "SharePointer Branding" -Palette $themepallette -IsInverted $false
+
+</pre>
+<p>If this is created correctly, you should see the custom branding(s) only when you click <strong>Change the look</strong> under <strong>Settings.</strong></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Webp.net-gifmaker-1.gif" alt="" width="241" height="429" class="aligncenter size-full wp-image-319" /></p>
+<p>Now let&#8217;s add this site theme to a template which will be automatically applied when a new site is created.  In order to do this, we will need to create a <a href="https://docs.microsoft.com/en-us/sharepoint/dev/declarative-customization/get-started-create-site-design">Site Script in JSON</a>. The JSON structure is fairly simple and contains &#8216;actions&#8217;, and &#8216;subactions&#8217;.  Each actions/subactions is specified with a &#8216;verb&#8217;. Our script for applying the theme will be:</p>
+<pre class="EnlighterJSRAW" data-enlighter-theme="atomic">{
+    "$schema": "schema.json",
+    "actions": [
+        {
+            "verb": "applyTheme",
+            "themeName": "SharePointer Branding"
+        }
+    ],
+    "bindata": {},
+    "version": 1
+}</pre>
+<p>Let&#8217;s include, as per the initial requirements, a document library for &#8216;Team Meetings&#8217; with a date column. <em>Note</em> the structure of <strong>actions</strong>, <strong>subactions </strong>and <strong>verbs </strong>used to create document library.</p>
+<pre class="EnlighterJSRAW" data-enlighter-theme="atomic">{
+    "$schema": "schema.json",
+    "actions": [
+        {
+            "verb": "createSPList",
+            "listName": "Team Meeting Documents",
+            "templateType": 101,
+            "subactions": [
+                {
+                    "verb": "SetDescription",
+                    "description": "Meeting Documents"
+                },
+                {
+                    "verb": "addSPField",
+                    "fieldType": "DateTime",
+                    "displayName": "Meeting Date",
+                    "isRequired": true,
+                    "addToDefaultView": true
+                }
+            ]
+        },
+        {
+            "verb": "addNavLink",
+            "url": "/Team Meeting Documents",
+            "displayName": "Team Meetings",
+            "isWebRelative": true
+        },
+        {
+            "verb": "applyTheme",
+            "themeName": "SharePointer Branding"
+        }
+    ],
+    "bindata": {},
+    "version": 1
+}</pre>
+<p>Currently, only limited number of verbs are available, but I am sure more verbs will added to the scheme.</p>
+<pre class="EnlighterJSRAW" data-enlighter-theme="atomic">createSPList
+setTitle	 	
+setDescription	 	
+addSPField	 	
+deleteSPField	 	
+addContentType	 	
+removeContentType	
+setSPFieldCustomFormatter
+addNavLink	 	
+applyTheme	 	
+setSiteLogo // Only available for communication site	 	
+joinHubSite  // Not available since Hub Site is under development 	
+triggerFlow</pre>
+<p>You can also use <a href="https://docs.microsoft.com/en-us/sharepoint/dev/declarative-customization/site-design-pnp-provisioning">PnP provisioning engine template</a>, if you find this limited.</p>
+<p>Let&#8217;s now create a site design with this script using PowerShell. There are three cmdlets used 1) get the content from the JSON script file 2) add the script using &#8216;Add-SPOSiteScript&#8217; cmdlet and 3) to add a site design using &#8216;Add-SPOSiteDesign&#8217;:</p>
+<pre class="EnlighterJSRAW" data-enlighter-theme="atomic">$script = Get-Content 'customlistscript.json' -Raw | Add-SPOSiteScript -Title "Corporate Approved Site Template" -Description "Corporate Site Template" 
+Add-SPOSiteDesign -Title "Corporate Approved Template" -WebTemplate "64" -SiteScripts $script.Id -Description "Corporate Approved Template"</pre>
+<p>And if everything is applied correctly, we will see a  dropdown list, when we create a new SharePoint site:</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/site-design-1.png" alt="" width="936" height="466" class="aligncenter size-full wp-image-326" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/site-design-1.png 936w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/site-design-1-300x149.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/site-design-1-768x382.png 768w" sizes="auto, (max-width: 936px) 100vw, 936px" /></p>
+<p>After the site has been created and when the user will click the &#8216;Finish&#8217; button the site will be updated based on our script.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Apply-Script.png" alt="" width="349" height="575" class="aligncenter size-full wp-image-325" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Apply-Script.png 349w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Apply-Script-182x300.png 182w" sizes="auto, (max-width: 349px) 100vw, 349px" /></p>
+<p>Here is our new site created with SharePointer branding and a &#8216;Team Meetings&#8217; document library.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/New-Site-1024x430.png" alt="" width="750" height="315" class="aligncenter size-large wp-image-327" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/New-Site-1024x430.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/New-Site-300x126.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/New-Site-768x323.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/New-Site.png 1359w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p>Happy SharePointing!</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

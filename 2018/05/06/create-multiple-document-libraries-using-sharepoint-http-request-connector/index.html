@@ -1,0 +1,125 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create Multiple Document Libraries Using SharePoint HTTP Request Connector | SharePointing</title><meta name="description" content="Recently, Microsoft Flow team has released a new SharePoint HTTP Request connector which would be extremely useful in automating the business processes. We could use the HTTP conne…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2018/05/06/create-multiple-document-libraries-using-sharepoint-http-request-connector/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">MS Flow</span><span>06 May 2018</span><span>· 4 min read</span></div>
+<h1>Create Multiple Document Libraries Using SharePoint HTTP Request Connector</h1><div class="body"><p>Recently, Microsoft Flow team has released a new SharePoint HTTP Request connector which would be extremely useful in automating the business processes.  We could use the HTTP connector to achieve this same results, but with this connector, we don&#8217;t need to worry about application registration and authentication token etc.   We can run any <a href="https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service" target="_blank" rel="noopener">SharePoint REST API</a> endpoint.</p>
+<p>In this blog, I would try and address a very common scenario for Power Users /SharePoint Admins, i.e. to create multiple document libraries. I will be using a list provided in an Excel document.  I suppose we can also create libraries with the unique permissions, but for this blog, I will keep it simple.  Here is what the full Flow looks like:</p>
+<div id="attachment_406" style="width: 526px" class="wp-caption aligncenter"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-406" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/full-flow.png" alt="" width="516" height="589" class="wp-image-406 size-full" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/full-flow.png 516w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/full-flow-263x300.png 263w" sizes="auto, (max-width: 516px) 100vw, 516px" /><p id="caption-attachment-406" class="wp-caption-text">MS Flow &#8211; Create multiple document libraries</p></div>
+<p><strong>STEPS</strong></p>
+<ul>
+<li>I have a custom list where admin user will provide a site URL where these libraries will be created.  It will be a manual trigger which will ask user to upload a file. Let&#8217;s assume that a template file is provided to the users which they will complete in the given format.  I am also assuming the person creating this request will have access to the site where document libraries would need to be created.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/Request-Flow.png" alt="" width="718" height="257" class="aligncenter size-full wp-image-409" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Request-Flow.png 718w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Request-Flow-300x107.png 300w" sizes="auto, (max-width: 718px) 100vw, 718px" /></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/upload-file.png" alt="" width="339" height="497" class="aligncenter size-full wp-image-410" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/upload-file.png 339w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/upload-file-205x300.png 205w" sizes="auto, (max-width: 339px) 100vw, 339px" /></p>
+<ul>
+<li>I had to copy the file uploaded by the user to my OneDrive as currently, it is not possible to read an Excel file from the SharePoint document library.  I have used the item id as the filename to ensure that it will always be unique.  It will be replaced if the file already exists (below screenshot is for three separate requests, all the multiple libraries details)</li>
+<li>After the file is uploaded, we will get all the rows from the file which contains three columns i)Title, ii) URL, and iii) Description.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/OneDrive-Files.png" alt="" width="645" height="271" class="aligncenter size-full wp-image-411" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/OneDrive-Files.png 645w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/OneDrive-Files-300x126.png 300w" sizes="auto, (max-width: 645px) 100vw, 645px" /></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File-template.png" alt="" width="475" height="101" class="aligncenter size-full wp-image-405" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File-template.png 475w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File-template-300x64.png 300w" sizes="auto, (max-width: 475px) 100vw, 475px" /></p>
+<ul>
+<li>We will need a For each loop to read all the rows from the Excel file. <em><strong> Important to note:</strong> </em>Flow doesn&#8217;t know yet the details of the file so it won&#8217;t show you anything in the &#8216;Dynamic content&#8217;.  To overcome this, I selected the an existing Excel template in my OneDrive and after I got the &#8216;Dynamic content&#8217; I changed the file name to ID so it gets dynamically created.  You can obviously write the expression.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File.png" alt="" width="655" height="393" class="aligncenter size-full wp-image-414" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File.png 655w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/Excel-File-300x180.png 300w" sizes="auto, (max-width: 655px) 100vw, 655px" /></p>
+<ul>
+<li>Now the real bit, we will need to make a POST request to SharePoint REST API endpoint/uri.  To create list the URI is &#8220;<draft style="color: #555555; font-size: 17px;"><clipboard>_api/web/lists&#8221;.  The body of the request must include:</clipboard></draft></li>
+</ul>
+<div>
+<pre><span>{</span>
+<span> </span><span>"__metadata"</span><span>: {</span>
+<span> </span><span>"type"</span><span>: </span><span>"SP.List"</span><span>},</span>
+<span> </span><span>"BaseTemplate"</span><span>: </span><span>101</span><span>, // 101 is template for document library, full list in the reference below </span>
+<span> </span><span>"ContentTypesEnabled"</span><span>: false</span><span>, // if you want to enable content type, change this to true</span>
+<span> </span><span>"Description"</span><span>: </span><span>"Optional Document Library Description"</span><span>,</span>
+<span> </span><span>"Title"</span><span>: </span><span>"SharePointer" // This will be part of the url for the library</span>
+<span>}</span></pre>
+</div>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/HTTP-Connector.png" alt="" width="551" height="522" class="aligncenter size-full wp-image-427" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/HTTP-Connector.png 551w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/HTTP-Connector-300x284.png 300w" sizes="auto, (max-width: 551px) 100vw, 551px" /></p>
+<ul>
+<li>We then Parse the response data through Parse JSON connector, in order to get the guid/list id created.  I have initially created the library with the short title without spaces to avoid getting %20 in the URL. After library is created, I have updated the libraries with the longer title (with spaces) this way we will get the nice short URLs.</li>
+<li>Constructing the URI for this update was slightly challenging as this endpoint must include a <strong>single quote with the list</strong> guid/id, for example:</li>
+</ul>
+<pre><code data-enlighter-language="json" class="EnlighterJSRAW"><span>/_api/web/lists('b0e48240-4e6f-4ad9-9f47-f4eafc5d1f69')</span></code></pre>
+<p>To achieve this I used concatenate expression to include the list id/guid which is in the response received after a library has been successfully created.</p>
+<div>
+<pre><span>concat(</span><span>'/_api/web/lists('''</span><span>,</span><span>body(</span><span>'Parse_JSON'</span><span>)</span><span>?[</span><span>'d'</span><span>]?[</span><span>'Id'</span><span>],</span><span>''')'</span><span>)</span></pre>
+</div>
+<p><em>Note the extra single quotes at the start of parentheses and before the  second last parentheses</em></p>
+<p>In the update POST request we will need to include the following in the Header:</p>
+<div>
+<pre><span>{ </span><span>"Accept"</span><span>: </span><span>"application/json;odata=verbose"</span><span>, </span>
+<span> </span><span>"Content-Type"</span><span>: </span><span>"application/json;odata=verbose"</span><span>, </span>
+<span> </span><span>"X-HTTP-Method"</span><span>: </span><span>"MERGE"</span><span>, </span>
+<span> </span><span>"IF-MATCH"</span><span>: </span><span>"*"</span><span> 
+}</span></pre>
+<div></div>
+</div>
+<div class="msla-token-recommendation-v2">
+<div class="msla-token-recommendation-pull-right"><span style="color: #555555; font-size: 17px;">And pass the body with the new longer Title which is in the Excel file &#8216;Display Name&#8217;</span></div>
+</div>
+<div>
+<pre><span>{</span>
+<span> </span><span>"__metadata"</span><span>: {</span><span>"type"</span><span>: </span><span>"SP.List"</span><span>},</span>
+<span> </span><span>"Title"</span><span>: </span><span>"New Document Library Title"</span>
+<span>}</span></pre>
+</div>
+<p>Final results &#8211; multiple document libraries created within few seconds and no ugly URLs.  More more clicking UI to create libraries..!.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/library-url-1.png" alt="" width="603" height="448" class="aligncenter size-large wp-image-412" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/05/library-url-1.png 603w, https://www.sharepointing.co.uk/wp-content/uploads/2018/05/library-url-1-300x223.png 300w" sizes="auto, (max-width: 603px) 100vw, 603px" /></p>
+<p><strong>Reference:</strong></p>
+<ul>
+<li><a href="https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/working-with-lists-and-list-items-with-rest" target="_blank" rel="noopener">SharePoint REST service &#8211; Working with Lists and list items </a></li>
+<li><a href="https://msdn.microsoft.com/en-us/library/microsoft.sharepoint.splisttemplatetype.aspx" target="_blank" rel="noopener">SharePoint Full List Template Values</a></li>
+<li><a href="https://sergeluca.wordpress.com/2018/05/03/assign-unique-permissions-to-a-document-with-the-new-send-an-http-request-to-sharepoint-action-how-to-use-the-sharepoint-rest-api-in-flow/" target="_blank" rel="noopener">Assign unique permission to a document/item</a></li>
+<li><a href="http://www.sharepointing.co.uk/wp-content/uploads/2018/05/Document-Library-Request-Templates.xlsx">Excel template file used in this blog</a></li>
+</ul>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>

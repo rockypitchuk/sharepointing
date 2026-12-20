@@ -1,0 +1,94 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Office 365 Groups Inventory Using PowerBi and Graph API | SharePointing</title><meta name="description" content="Get Office 365 Groups Inventory Using PowerBi and Graph API The Office 365 Graph API is an excellent API and continuously getting updated with new endpoint/urls and by using this A…">
+<link rel="canonical" href="https://www.sharepointing.co.uk/2018/01/06/get-office-365-groups-inventory-using-powerbi-and-graph-api/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1838839894166110" crossorigin="anonymous"></script><style>
+:root{--ink:#10222e;--muted:#5b7183;--teal:#038387;--teal2:#0b5563;--blue:#2564cf;--bg:#f7fafb;--card:#fff;--line:#dde8ec;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:linear-gradient(120deg,#062a33,#0b5563 55%,#038387);color:#fff}
+.nav{display:flex;align-items:center;gap:28px;padding:20px 0}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}.logo span{color:#7fe3e0}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{color:#dff3f4;font-weight:600;font-size:15px}
+.hero{padding:56px 0 72px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#7fe3e0;margin:0 0 14px}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+.hero p{font-size:19px;color:#cfe9ea;margin:0;max-width:38em}
+main{padding:48px 0 72px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:var(--teal);font-weight:800;margin:0 0 18px}
+.featured{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 18px 45px rgba(6,42,51,.08);margin-bottom:34px}
+.featured h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.featured h2 a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,42,51,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:#e2f4f4;color:var(--teal2);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:12px 0 10px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px;flex:1}
+.read{font-weight:700;font-size:14.5px}
+article.post{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,52px);box-shadow:0 18px 45px rgba(6,42,51,.06)}
+article.post h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+article.post .body{font-size:17.5px}article.post img{max-width:100%;height:auto;border-radius:12px}
+article.post pre{background:#0b2530;color:#d7f3f4;padding:18px;border-radius:12px;overflow:auto;font-size:14px}
+article.post code{background:#eef5f6;padding:2px 6px;border-radius:6px;font-size:.92em}
+article.post pre code{background:none;padding:0}
+article.post table{border-collapse:collapse;width:100%;overflow:auto;display:block}
+article.post td,article.post th{border:1px solid var(--line);padding:8px 10px}
+.ad-slot{margin:32px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+footer.site{background:#062a33;color:#b9d6d8;padding:42px 0;margin-top:20px}
+footer.site a{color:#dff3f4}.foot{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+@media(max-width:640px){.nav{gap:12px}.logo{font-size:20px}.nav nav{gap:12px}.nav nav a{font-size:13.5px}.hero{padding:40px 0 52px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site"><div class="wrap"><div class="nav"><a class="logo" href="/">Share<span>Pointing</span></a>
+<nav><a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a></nav></div>
+
+</div></header>
+<main><div class="wrap"><article class="post"><div class="meta"><span class="pill">Office 365 Groups</span><span>06 January 2018</span><span>· 3 min read</span></div>
+<h1>Get Office 365 Groups Inventory Using PowerBi and Graph API</h1><div class="body"><h2><strong>Get Office 365 Groups Inventory Using PowerBi and Graph API</strong></h2>
+<p><a href="https://developer.microsoft.com/en-us/graph/docs/concepts/overview">The Office 365 Graph API</a> is an excellent API and continuously getting updated with new endpoint/urls and by using this API we can achieve more including the <a href="/2017/10/07/automate-office-365-groups-provisioning-process-using-ms-flow/">creation process of Office 365 Groups.</a>  If you haven’t used it yet, <a href="https://developer.microsoft.com/en-us/graph/graph-explorer">Graph API Explorer</a> is a great place to start with.</p>
+<p>For this blog, I had the following requirements to work with:</p>
+<ul>
+<li>Get a list of all Groups from my tenant</li>
+<li>Get  list of Groups created today</li>
+<li>and Groups Classified as High Business Risk</li>
+</ul>
+<p>Initially, I thought of using MS Flow, but keeping the data current was a challenging.  Although we can use <strong>delta</strong> feature/function with the Graph API and John Liu recently wrote an excellent <a href="http://johnliu.net/blog/2017/12/office-365-groups-management-as-a-service-know-your-groups-flow-msgraph">blog on Know your group</a> shows delta usage in action.</p>
+<p>Let&#8217;s use PowerBi and Graph API to achieve something similar. I am using PowerBI desktop but Online version could easily be used for this.</p>
+<p><strong>STEP 1 &#8211; Get Groups Data Using GRAPH API URL<br />
+</strong>Click ‘Get Data’ and selection ‘Web’ and enter the following URL:</p>
+<pre>https://graph.microsoft.com/beta/groups?$top=500&amp;$filter=groupTypes/any(c:c+eq+'Unified')</pre>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1.png" alt="" width="181" height="403" class="aligncenter size-full wp-image-294" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1.png 181w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-1-135x300.png 135w" sizes="auto, (max-width: 181px) 100vw, 181px" /></p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2.png" alt="" width="756" height="287" class="aligncenter size-full wp-image-295" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2.png 756w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-2-300x114.png 300w" sizes="auto, (max-width: 756px) 100vw, 756px" /></p>
+<p>Note, that the URL has filter which is only giving you &#8216;Unified&#8217; group i.e. Office 365 Groups and also I am adding top=500 because by default graph will return only 100 records.  You will be prompted to authenticate and now have required data! <strong>Extremely simple</strong>, but in JSON format.</p>
+<p><strong>STEP 2 &#8211; Let’s now prepare data received for a PowerBi report:</strong></p>
+<p>We will need to covert data from JSON to table format.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3.png" alt="" width="694" height="204" class="aligncenter size-full wp-image-296" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3.png 694w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-3-300x88.png 300w" sizes="auto, (max-width: 694px) 100vw, 694px" /></p>
+<p>Click the <strong>List</strong> object received:</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4.png" alt="" width="586" height="178" class="aligncenter size-full wp-image-297" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4.png 586w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-4-300x91.png 300w" sizes="auto, (max-width: 586px) 100vw, 586px" /></p>
+<p>This step will covert JSON object into a table.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-5-1024x463.png" alt="" width="750" height="339" class="aligncenter size-large wp-image-298" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-5-1024x463.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-5-300x136.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-5-768x347.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-5.png 1061w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p>Here we have our data in a more readable format. Let&#8217;s rename the Table name.  This is also easiest way to get all the group ids.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-7.png" alt="" width="1014" height="210" class="aligncenter size-full wp-image-300" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-7.png 1014w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-7-300x62.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Step-7-768x159.png 768w" sizes="auto, (max-width: 1014px) 100vw, 1014px" /></p>
+<p>Now if we sort the data by ‘createdDateTime’ (I have renamed this to Created Date Time) we get our Groups by data, but for this report purposes, let’s create a column so we get a count of the groups created today.</p>
+<p>First, we need to create a <strong>New Measure</strong> to get Today’s date.  We can create similar Measure column for &#8216;Last Week&#8217; &#8216;Last Month&#8217; etc.</p>
+<pre>Today = DATE(year(NOW()),MONTH(NOW()), DAY(NOW()))</pre>
+<p>Now we can pass this to <strong>New Column</strong> which will give us &#8216;True&#8217; or &#8216;False&#8217; value if the group was created today. <em>Note</em>, I had to format the date to get only the date part.</p>
+<pre>CreatedToday = IF(format('Office 365 Group List'[Created Date Time],"dd/mm/yyyy")=FORMAT([Today],"dd/mm/yyyy"),"TRUE","FALSE")</pre>
+<p>And with the magi of creating visual, we have our final report with a list of all groups. The number of groups created today.<img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-report-1024x601.png" alt="" width="750" height="440" class="aligncenter size-large wp-image-291" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-report-1024x601.png 1024w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-report-300x176.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-report-768x451.png 768w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Final-report.png 1110w" sizes="auto, (max-width: 750px) 100vw, 750px" /></p>
+<p><strong>STEP 3 &#8211; Publish the report and configure refresh schedule</strong></p>
+<p>Let’s now <strong>publish</strong> this to PowerBi workspace, this is where we will set the <strong>refresh schedule</strong> so our report always gives the more recent data.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Publish-PowerBi.png" alt="" width="454" height="389" class="aligncenter size-full wp-image-292" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Publish-PowerBi.png 454w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Publish-PowerBi-300x257.png 300w" sizes="auto, (max-width: 454px) 100vw, 454px" /></p>
+<p>Click &#8216;<strong>Datasets</strong>&#8216; under relevant Workspace and then click the &#8216;<strong>Settings</strong>&#8216; for our datasets.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Refresh-Schedule.png" alt="" width="854" height="244" class="aligncenter size-full wp-image-293" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Refresh-Schedule.png 854w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Refresh-Schedule-300x86.png 300w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Refresh-Schedule-768x219.png 768w" sizes="auto, (max-width: 854px) 100vw, 854px" /></p>
+<p>I have selected Daily and provided a specific time.  There is an option for &#8216;Weekly&#8217;.</p>
+<p><img loading="lazy" decoding="async" src="http://www.sharepointing.co.uk/wp-content/uploads/2018/01/Time-Refresh.png" alt="" width="367" height="314" class="aligncenter size-full wp-image-301" srcset="https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Time-Refresh.png 367w, https://www.sharepointing.co.uk/wp-content/uploads/2018/01/Time-Refresh-300x257.png 300w" sizes="auto, (max-width: 367px) 100vw, 367px" /></p>
+<p>This report refresh everyday providing us with some insight about Office 365 Groups created.</p>
+</div>
+<!-- Ad slot placeholder: add manual AdSense slot here after approval check -->
+<div class="ad-slot">Advertisement</div>
+<p><a href="/">← All articles</a></p></article></div></main>
+<footer class="site"><div class="wrap foot"><a class="logo" href="/">Share<span>Pointing</span></a>
+<a href="/">Articles</a><a href="/about-me/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<span>© SharePointing</span></div></footer></body></html>
